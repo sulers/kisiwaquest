@@ -23,6 +23,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/packages.css" />
   </head>
   <body>
     <header class="top">
@@ -65,25 +66,11 @@
         <a class="chev" href="#packages" aria-label="Scroll to packages">⌄</a>
       </section>
 
-      <section id="packages">
-        <h2>Zanzibar tours</h2>
-        <p class="hint">Swipe sideways to see every tour <span>›</span></p>
-        <div class="stripwrap">
-          <button class="arr l" aria-label="Scroll left">‹</button>
-          <div class="strip" data-cat="zan"></div>
-          <button class="arr r" aria-label="Scroll right">›</button>
-        </div>
-        <p class="note">Prices are for 2 people (a couple).</p>
-        <h2 id="safaris" class="gap">Safaris</h2>
-        <p class="hint">Swipe sideways to see every safari <span>›</span></p>
-        <div class="stripwrap">
-          <button class="arr l" aria-label="Scroll left">‹</button>
-          <div class="strip" data-cat="safari"></div>
-          <button class="arr r" aria-label="Scroll right">›</button>
-        </div>
-        <p class="note">Safari prices are per person.</p>
+      <section id="packages"><div id="catalog"></div></section>
+      <section id="transport" hidden>
+        <h2>Transport</h2>
+        <div id="transport-list" class="kq-days"></div>
       </section>
-      <dialog id="modal"></dialog>
 
       <section id="about" class="dark">
         <h2>Meet your guides</h2>
@@ -218,6 +205,6 @@
         /></svg
     ></a>
     <script src="js/packages.js"></script>
-    <script src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
