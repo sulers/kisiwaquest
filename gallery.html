@@ -1,12 +1,499 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gallery | Kisiwa Quest Tours and Safari</title>
-<link rel="icon" href="images/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<header class="top"><a href="index.html" class="brand"><img src="images/logo.jpg" alt="Kisiwa Quest Tours and Safari"></a>
-<button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button><nav id="menu"><a href="index.html#packages">Packages</a><a href="index.html#about">About</a><a href="gallery.html">Gallery</a><a href="index.html#contact">Contact</a><a class="btn gold sm" data-wa="Hi Kisiwa Quest, I'd like to book a tour." href="https://wa.me/255617396820">Book on WhatsApp</a></nav></header>
-<main><section><h2>Gallery</h2><div id="grid" class="grid"></div></section>
-<section class="dark"><h2>Videos</h2><div class="vids"><video src="videos/vid1.mp4" controls playsinline preload="metadata"></video><video src="videos/vid2.mp4" controls playsinline preload="metadata"></video></div></section></main>
-<footer>Kisiwa Quest Tours and Safari, Zanzibar</footer>
-<a class="fab" data-wa="Hi Kisiwa Quest!" href="https://wa.me/255617396820" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg></a>
-<script src="js/packages.js"></script><script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moments in Zanzibar | Kisiwa Quest Tours and Safari</title>
+    <link rel="icon" type="image/jpeg" href="./images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <meta
+      property="og:title"
+      content="Moments in Zanzibar | Kisiwa Quest Tours and Safari"
+    />
+    <meta
+      property="og:description"
+      content="Real photos from our Zanzibar island tours and Tanzania safaris."
+    />
+    <meta property="og:image" content="./images/1.jpg" />
+  </head>
+  <body>
+    <!-- =============================================
+    GOOGLE TRANSLATE BAR (hidden initially)
+    ============================================= -->
+    <div class="gt-bar-wrapper" id="gtBarWrapper">
+      <span class="gt-label"
+        ><i class="fas fa-globe"></i>
+        <span id="gtLangLabel">English</span></span
+      >
+      <div id="google_translate_element"></div>
+      <button class="gt-close" id="gtCloseBtn" aria-label="Close translate bar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar scrolled" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <img
+            src="./images/logo.jpg"
+            alt="Kisiwa Quest Tours and Safari logo"
+            class="nav-logo-img"
+          />
+          <span>Kisiwa<span class="logo-accent">Quest</span></span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li>
+            <a href="index.html#zanzibar-tours" class="nav-link"
+              >Zanzibar Tours</a
+            >
+          </li>
+          <li><a href="index.html#safaris" class="nav-link">Safaris</a></li>
+          <li><a href="index.html#transport" class="nav-link">Transport</a></li>
+          <li>
+            <a href="gallery.html" class="nav-link active"
+              >Moments in Zanzibar</a
+            >
+          </li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===== GALLERY HEADER ===== -->
+    <header class="gallery-hero">
+      <div class="gallery-hero-overlay"></div>
+      <div class="container gallery-hero-content">
+        <span class="hero-badge"
+          ><i class="fas fa-camera-retro"></i> Photo Journal</span
+        >
+        <h1 class="gallery-hero-title">
+          Moments in <span class="highlight">Zanzibar</span>
+        </h1>
+        <p class="gallery-hero-subtitle">
+          Snapshots from turquoise sandbanks, spice farms, Stone Town alleys,
+          and wild Tanzania safaris with our guests.
+        </p>
+      </div>
+    </header>
+
+    <!-- ===== GALLERY GRID ===== -->
+    <section class="section-spacing bg-light">
+      <div class="container">
+        <div class="gallery-toolbar">
+          <p class="gallery-count" id="galleryCount">
+            Loading 100 island &amp; safari moments…
+          </p>
+          <a
+            href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest%2C%20I%20loved%20your%20gallery%20and%20would%20like%20to%20plan%20a%20trip!"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-wa"
+          >
+            <i class="fab fa-whatsapp"></i> Plan Your Trip
+          </a>
+        </div>
+
+        <div class="masonry-gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== LIGHTBOX MODAL ===== -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
+      hidden
+    >
+      <button
+        class="lightbox-close"
+        id="lbClose"
+        aria-label="Close photo viewer"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+      <button
+        class="lightbox-nav lightbox-prev"
+        id="lbPrev"
+        aria-label="Previous photo"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lbImg" src="" alt="" />
+        <figcaption class="lightbox-caption" id="lbCaption"></figcaption>
+      </figure>
+      <button
+        class="lightbox-nav lightbox-next"
+        id="lbNext"
+        aria-label="Next photo"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <img
+                src="./images/logo.jpg"
+                alt="Kisiwa Quest Tours and Safari logo"
+                class="footer-logo-img"
+              />
+              <span>Kisiwa<span class="logo-accent">Quest</span></span>
+            </a>
+            <p>
+              Kisiwa Quest Tours and Safari, Zanzibar. Island tours and Tanzania
+              safaris led by local guides.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html#zanzibar-tours">Zanzibar Tours</a></li>
+              <li><a href="index.html#safaris">Safaris</a></li>
+              <li><a href="index.html#transport">Airport Transfers</a></li>
+              <li><a href="index.html#about">About Us</a></li>
+              <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Direct Contact</h4>
+            <ul>
+              <li><a href="https://wa.me/255617396820">WhatsApp</a></li>
+              <li><a href="tel:+255617396820">+255 617 396 820</a></li>
+              <li><a href="sms:+255617396820">Send an SMS</a></li>
+              <li>
+                <a href="mailto:kisiwaquest@gmail.com">kisiwaquest@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Follow Us</h4>
+            <div class="contact-socials">
+              <a
+                href="https://www.instagram.com/kisiwaquest"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram @kisiwaquest"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest!"
+                target="_blank"
+                rel="noopener"
+                aria-label="WhatsApp"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Kisiwa Quest Tours and Safari, Zanzibar. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== STICKY BUTTONS ===== -->
+    <div class="sticky-buttons">
+      <div style="position: relative">
+        <button
+          class="sticky-btn sticky-btn-translate"
+          id="translateBtn"
+          aria-label="Translate"
+        >
+          <i class="fas fa-language"></i>
+        </button>
+        <div class="translate-dropdown" id="translateDropdown">
+          <button data-lang="en" class="active-lang">
+            <i class="fas fa-check-circle"></i> English
+          </button>
+          <button data-lang="fr"><i class="fas fa-flag"></i> Français</button>
+          <button data-lang="de"><i class="fas fa-flag"></i> Deutsch</button>
+        </div>
+      </div>
+      <a
+        href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest%2C%20I%27d%20like%20to%20book%20a%20tour."
+        target="_blank"
+        rel="noopener"
+        class="sticky-btn sticky-btn-wa"
+        aria-label="Chat on WhatsApp"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+
+    <script>
+      // =============================================
+      // MOBILE MENU
+      // =============================================
+      const navToggle = document.getElementById("navToggle");
+      const navMenu = document.getElementById("navMenu");
+      navToggle.addEventListener("click", () =>
+        navMenu.classList.toggle("open"),
+      );
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => navMenu.classList.remove("open"));
+      });
+
+      // =============================================
+      // DYNAMIC GALLERY GENERATOR (1.jpg -> 100.jpg)
+      // =============================================
+      const TOTAL_IMAGES = 100;
+      const IMAGE_FOLDER = "./images/";
+      const IMAGE_EXT = ".jpg";
+
+      const galleryGrid = document.getElementById("galleryGrid");
+      const galleryCount = document.getElementById("galleryCount");
+      const loadedItems = [];
+
+      function updateCounter() {
+        galleryCount.textContent = `Showing ${loadedItems.length} moments from Zanzibar & Tanzania`;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 1; i <= TOTAL_IMAGES; i++) {
+        const src = `${IMAGE_FOLDER}${i}${IMAGE_EXT}`;
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "gallery-item";
+        item.setAttribute("aria-label", `Open Zanzibar moment ${i}`);
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Kisiwa Quest Zanzibar and Safari moment ${i}`;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const badge = document.createElement("span");
+        badge.className = "gallery-zoom-badge";
+        badge.innerHTML = `<i class="fas fa-expand-alt"></i>`;
+
+        img.addEventListener("load", () => {
+          loadedItems.push({ num: i, src, el: item });
+          loadedItems.sort((a, b) => a.num - b.num);
+          updateCounter();
+        });
+
+        // Automatically remove card if a numbered file doesn't exist
+        img.addEventListener("error", () => {
+          item.remove();
+          updateCounter();
+        });
+
+        item.addEventListener("click", () => openLightbox(i));
+
+        item.append(img, badge);
+        fragment.appendChild(item);
+      }
+
+      galleryGrid.appendChild(fragment);
+
+      // =============================================
+      // LIGHTBOX VIEWER
+      // =============================================
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCaption = document.getElementById("lbCaption");
+      const lbClose = document.getElementById("lbClose");
+      const lbPrev = document.getElementById("lbPrev");
+      const lbNext = document.getElementById("lbNext");
+      let currentIndex = 0;
+
+      function renderLightbox() {
+        if (!loadedItems.length) return;
+        const current = loadedItems[currentIndex];
+        lbImg.src = current.src;
+        lbImg.alt = `Moment ${current.num} in Zanzibar`;
+        lbCaption.textContent = `Moment ${currentIndex + 1} of ${loadedItems.length}`;
+      }
+
+      function openLightbox(imageNumber) {
+        const idx = loadedItems.findIndex((x) => x.num === imageNumber);
+        if (idx === -1) return;
+        currentIndex = idx;
+        renderLightbox();
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        lbImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+      function stepLightbox(dir) {
+        if (!loadedItems.length) return;
+        currentIndex =
+          (currentIndex + dir + loadedItems.length) % loadedItems.length;
+        renderLightbox();
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", () => stepLightbox(-1));
+      lbNext.addEventListener("click", () => stepLightbox(1));
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      });
+
+      // =============================================
+      // GOOGLE TRANSLATE (matches index.html)
+      // =============================================
+      const gtBarWrapper = document.getElementById("gtBarWrapper");
+      const gtLangLabel = document.getElementById("gtLangLabel");
+      const gtCloseBtn = document.getElementById("gtCloseBtn");
+      const translateBtn = document.getElementById("translateBtn");
+      const translateDropdown = document.getElementById("translateDropdown");
+      const langButtons = translateDropdown.querySelectorAll("button");
+
+      const langNames = { en: "English", fr: "Français", de: "Deutsch" };
+
+      function showTranslateBar(lang) {
+        gtLangLabel.textContent = langNames[lang] || "English";
+        gtBarWrapper.classList.add("active");
+      }
+
+      function switchLanguage(lang) {
+        const cookieValue = lang === "en" ? "" : "/en/" + lang;
+        document.cookie = "googtrans=" + cookieValue + "; path=/";
+        if (window.location.hostname) {
+          document.cookie =
+            "googtrans=" +
+            cookieValue +
+            "; path=/; domain=" +
+            window.location.hostname;
+        }
+        window.location.reload();
+      }
+
+      function checkTranslationStatus() {
+        const cookies = document.cookie.split(";");
+        let foundLang = "en";
+        cookies.forEach((c) => {
+          if (c.trim().startsWith("googtrans=")) {
+            const val = c.split("=")[1];
+            if (val && val.startsWith("/en/")) {
+              const parts = val.split("/");
+              if (parts.length >= 3) foundLang = parts[2];
+            }
+          }
+        });
+
+        langButtons.forEach((b) => {
+          b.classList.toggle(
+            "active-lang",
+            b.getAttribute("data-lang") === foundLang,
+          );
+        });
+
+        if (foundLang !== "en") {
+          showTranslateBar(foundLang);
+        } else {
+          gtBarWrapper.classList.remove("active");
+        }
+      }
+
+      translateBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        translateDropdown.classList.toggle("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (
+          !e.target.closest("#translateBtn") &&
+          !e.target.closest(".translate-dropdown")
+        ) {
+          translateDropdown.classList.remove("open");
+        }
+      });
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.getAttribute("data-lang");
+          translateDropdown.classList.remove("open");
+          if (lang === "en") {
+            document.cookie =
+              "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+            if (window.location.hostname) {
+              document.cookie =
+                "googtrans=; path=/; domain=" +
+                window.location.hostname +
+                "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+            }
+            window.location.reload();
+            return;
+          }
+          switchLanguage(lang);
+        });
+      });
+
+      gtCloseBtn.addEventListener("click", () => {
+        document.cookie =
+          "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        if (window.location.hostname) {
+          document.cookie =
+            "googtrans=; path=/; domain=" +
+            window.location.hostname +
+            "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        }
+        window.location.reload();
+      });
+
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: "en,fr,de",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false,
+          },
+          "google_translate_element",
+        );
+        setTimeout(checkTranslationStatus, 500);
+      }
+
+      window.addEventListener("load", () => {
+        setTimeout(checkTranslationStatus, 1000);
+      });
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  </body>
+</html>
