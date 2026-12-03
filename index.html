@@ -1,13 +1,22 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kisiwa Quest Tours and Safari | Zanzibar</title>
-    <meta
-      property="og:image"
-      content="https://sulers.github.io/images/logo.jpg"
+    <link rel="icon" type="image/jpeg" href="./images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+
     <meta
       property="og:title"
       content="Kisiwa Quest Tours and Safari | Zanzibar"
@@ -16,195 +25,987 @@
       property="og:description"
       content="Zanzibar island tours and Tanzania safaris with local guides. Book on WhatsApp now."
     />
-    <link rel="icon" href="images/logo.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap"
-      rel="stylesheet"
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=75"
     />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/packages.css" />
   </head>
   <body>
-    <header class="top">
-      <a href="index.html" class="brand"
-        ><img src="images/logo.jpg" alt="Kisiwa Quest Tours and Safari"
-      /></a>
-      <button class="burger" aria-label="Menu" aria-expanded="false">
-        <span></span>
+    <!-- =============================================
+    GOOGLE TRANSLATE BAR (hidden initially)
+    ============================================= -->
+    <div class="gt-bar-wrapper" id="gtBarWrapper">
+      <span class="gt-label"
+        ><i class="fas fa-globe"></i>
+        <span id="gtLangLabel">English</span></span
+      >
+      <div id="google_translate_element"></div>
+      <button class="gt-close" id="gtCloseBtn" aria-label="Close translate bar">
+        <i class="fas fa-times"></i>
       </button>
-      <nav id="menu">
-        <a href="#packages">Packages</a><a href="#about">About</a
-        ><a href="gallery.html">Gallery</a><a href="#plan">Plan your trip</a
-        ><a href="#contact">Contact</a
-        ><a
-          class="btn gold sm"
-          data-wa="Hi Kisiwa Quest, I'd like to book a tour."
-          href="https://wa.me/255617396820"
-          >Book on WhatsApp</a
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#" class="nav-logo">
+          <img
+            src="./images/logo.jpg"
+            alt="Kisiwa Quest Tours and Safari logo"
+            class="nav-logo-img"
+          />
+          <span>Kisiwa<span class="logo-accent">Quest</span></span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
         >
-      </nav>
-    </header>
-    <main>
-      <section class="hero" id="hero">
-        <div class="slides"></div>
-        <div class="hero-in">
-          <h1>Island days and wild safaris, led by people who live here</h1>
-          <p>Zanzibar tours and Tanzania safaris with local guides.</p>
-          <div class="row">
-            <a
-              class="btn gold"
-              data-wa="Hi Kisiwa Quest, I'd like to book a tour."
-              href="https://wa.me/255617396820"
-              >Book on WhatsApp</a
-            ><a class="btn ghost" href="#packages">View packages</a>
-          </div>
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#zanzibar-tours" class="nav-link">Zanzibar Tours</a></li>
+          <li><a href="#safaris" class="nav-link">Safaris</a></li>
+          <li><a href="#transport" class="nav-link">Transport</a></li>
+          <li>
+            <a href="gallery.html" class="nav-link">Moments in Zanzibar</a>
+          </li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-badge"
+          ><i class="fas fa-location-dot"></i> Zanzibar • Tanzania</span
+        >
+        <h1 class="hero-title">
+          Island days &amp; wild <span class="highlight">safaris</span>, led
+          locally.
+        </h1>
+        <p class="hero-subtitle">
+          Zanzibar tours and Tanzania safaris with local guides — honest prices,
+          unhurried days, and authentic island &amp; wildlife experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#zanzibar-tours" class="btn btn-primary"
+            ><i class="fas fa-compass"></i> Explore Zanzibar Tours</a
+          >
+          <a href="#safaris" class="btn btn-secondary"
+            ><i class="fas fa-binoculars"></i> View Safaris</a
+          >
         </div>
-        <button class="nav prev" aria-label="Previous photo">‹</button
-        ><button class="nav next" aria-label="Next photo">›</button>
-        <div class="dots"></div>
-        <a class="chev" href="#packages" aria-label="Scroll to packages">⌄</a>
-      </section>
+      </div>
+      <div class="hero-scroll">
+        <span>Scroll</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
 
-      <section id="packages"><div id="catalog"></div></section>
-      <section id="transport" hidden>
-        <h2>Transport</h2>
-        <div id="transport-list" class="kq-days"></div>
-      </section>
-
-      <section id="about" class="dark">
-        <h2>Meet your guides</h2>
-        <p class="lead">
+    <!-- ===== ABOUT US ===== -->
+    <section class="section-spacing bg-white" id="about">
+      <div class="container">
+        <div class="section-label">
+          <i class="fas fa-info-circle"></i> About Us
+        </div>
+        <h2 class="section-title">
+          Meet Your <span class="highlight">Guides</span>
+        </h2>
+        <p class="about-text about-lead">
           Kisiwa Quest is a small team of local guides based in Zanzibar. We run
           island tours and Tanzania safaris with honest prices, unhurried days
           and plenty of local stories.
         </p>
         <div class="guides">
-          <figure>
-            <img src="images/guides/tatu.jpg" alt="Tatu" />
-            <figcaption>
+          <article class="guide-card">
+            <img
+              src="./images/guides/tatu.jpg"
+              alt="Tatu, Kisiwa Quest guide"
+              loading="lazy"
+            />
+            <div>
               <h3>Tatu</h3>
               <p>
                 Tatu grew up in Zanzibar and knows its beaches, markets and back
                 streets by heart. She is warm and patient, and loves helping
                 first-time visitors feel at home.
               </p>
-            </figcaption>
-          </figure>
-          <figure>
-            <img src="images/guides/nassir.jpg" alt="Nassir" />
-            <figcaption>
+            </div>
+          </article>
+          <article class="guide-card">
+            <img
+              src="./images/guides/nassir.jpg"
+              alt="Nassir, Kisiwa Quest guide"
+              loading="lazy"
+            />
+            <div>
               <h3>Nassir</h3>
               <p>
                 Nassir has guided safaris across northern Tanzania for years. He
                 is calm, sharp-eyed with wildlife, and always knows where the
                 animals are hiding.
               </p>
-            </figcaption>
-          </figure>
+            </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="plan">
-        <h2>Plan your trip</h2>
-        <details>
-          <summary>Safari packing list</summary>
-          <p>
-            Light neutral clothes (avoid white, black and blue), long sleeves
-            and trousers, fleece for cool mornings, hat, comfortable walking
-            shoes, sandals, swimsuit. Sunglasses, SPF 30+ sunscreen, DEET
-            repellent, binoculars, camera with spare batteries, reusable water
-            bottle, torch, daypack. Passport with visa, insurance details,
-            vaccination certificate, cash (USD or TZS), document copies.
-          </p>
-        </details>
-        <details>
-          <summary>Visa and entry</summary>
-          <p>
-            Most nationalities need a visa. Apply online at
-            <a
-              href="https://eservices.immigration.go.tz/visa"
-              target="_blank"
-              rel="noopener"
-              >eservices.immigration.go.tz/visa</a
-            >
-            or on arrival at main entry points (check current rules). Bring a
-            passport valid 6+ months, a return ticket and proof of funds. A
-            yellow fever certificate is needed if you travel from or through an
-            endemic country.
-          </p>
-        </details>
-        <details>
-          <summary>Health and safety</summary>
-          <p>
-            Recommended: yellow fever, hepatitis A and B, typhoid and tetanus
-            vaccines. Ask your doctor about malaria prevention, wear long
-            sleeves and use repellent. Drink bottled or filtered water. Travel
-            insurance is a must. Keep valuables out of sight in crowded places.
-          </p>
-        </details>
-        <details>
-          <summary>Common questions</summary>
-          <p>
-            <b>Currency?</b> Tanzanian shilling; US dollars are widely accepted
-            in tourist areas.<br /><b>English?</b> Yes, though Swahili is most
-            widely spoken.<br /><b>Phone and internet?</b> Local SIM or roaming;
-            coverage can be limited in remote areas.<br /><b>Tipping?</b>
-            Customary for guides and hotel staff. Ask us for guidelines.
-          </p>
-        </details>
-      </section>
+    <!-- ===== ZANZIBAR TOURS & PACKAGES ===== -->
+    <section class="section-spacing bg-light" id="zanzibar-tours">
+      <div class="container">
+        <div class="section-label">
+          <i class="fas fa-umbrella-beach"></i> Zanzibar Tours
+        </div>
+        <h2 class="section-title">
+          Zanzibar <span class="highlight">Island Tours</span>
+        </h2>
+        <p class="section-subtitle">
+          Every price shows whether it is per person or for 2 people (a couple).
+          Open More details on any card for the full description and extra
+          photos.
+        </p>
+        <div id="zanzibarCatalog">
+          <p class="catalog-msg">Loading tours…</p>
+        </div>
+        <div id="zanzibarPriceGuide"></div>
+      </div>
+    </section>
 
-      <section id="contact" class="dark">
-        <h2>Talk to us</h2>
-        <div class="contact">
-          <div class="links">
-            <a
-              class="btn gold"
-              data-wa="Hi Kisiwa Quest!"
-              href="https://wa.me/255617396820"
-              >WhatsApp</a
-            >
-            <a class="btn ghost" href="tel:+255617396820"
-              >Call +255 617 396 820</a
-            >
-            <a class="btn ghost" href="sms:+255617396820">Send an SMS</a>
-            <a
-              class="btn ghost"
-              href="https://instagram.com/kisiwaquest"
-              target="_blank"
-              rel="noopener"
-              >Instagram @kisiwaquest</a
-            >
-            <a class="btn ghost" href="mailto:kisiwaquest@gmail.com"
-              >kisiwaquest@gmail.com</a
-            >
+    <!-- ===== SAFARIS ===== -->
+    <section class="section-spacing bg-white" id="safaris">
+      <div class="container">
+        <div class="section-label">
+          <i class="fas fa-binoculars"></i> Tanzania Safaris
+        </div>
+        <h2 class="section-title">
+          Wildlife <span class="highlight">Safaris</span>
+        </h2>
+        <p class="section-subtitle">
+          Every price shows whether it is per person or for 2 people. Open More
+          details on any day for the full description and extra photos, and see
+          what is included below each package.
+        </p>
+        <div id="safarisCatalog">
+          <p class="catalog-msg">Loading safaris…</p>
+        </div>
+        <div id="safarisPriceGuide"></div>
+      </div>
+    </section>
+
+    <!-- ===== TRANSPORT / AIRPORT TRANSFERS ===== -->
+    <section class="section-spacing bg-light" id="transport">
+      <div class="container">
+        <div class="section-label">
+          <i class="fas fa-shuttle-van"></i> Transport
+        </div>
+        <h2 class="section-title">
+          Airport <span class="highlight">Transfers</span>
+        </h2>
+        <p class="section-subtitle">
+          Comfortable, reliable private transfers between Zanzibar Airport and
+          every corner of the island
+        </p>
+
+        <div class="packages-grid">
+          <div class="package-card">
+            <div class="package-image">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70"
+                alt="Airport pickup and drop off in Zanzibar"
+                loading="lazy"
+              />
+              <span class="package-day">Transfer</span>
+              <span class="package-tag welcome">Door to Door</span>
+            </div>
+            <div class="package-body">
+              <h3 class="package-title">Airport Pickup &amp; Drop Off</h3>
+              <p class="package-desc">
+                A comfortable private car meets you at the airport and takes you
+                straight to your hotel, anywhere on the island – and back again
+                for departure.
+              </p>
+            </div>
           </div>
-          <form id="form">
-            <label>Name<input name="name" required /></label
-            ><label>Phone or WhatsApp<input name="phone" /></label>
-            <label>Tour<select name="tour"></select></label
-            ><label>Travel date<input name="date" type="date" /></label>
-            <label class="full"
-              >Message<textarea name="msg" rows="4"></textarea></label
-            ><button class="btn gold full">Open in my email app</button>
+          <div class="package-card">
+            <div class="package-image">
+              <img
+                src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=70"
+                alt="Full day private transfer across Zanzibar"
+                loading="lazy"
+              />
+              <span class="package-day">Full Day</span>
+              <span class="package-tag premium">Flexible</span>
+            </div>
+            <div class="package-body">
+              <h3 class="package-title">Full Day Private Transfer</h3>
+              <p class="package-desc">
+                Need a driver for the whole day? Book a private full-day
+                transfer to explore the island at your own pace.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pricing-table">
+          <h4><i class="fas fa-route"></i> Transfer Routes &amp; Pricing</h4>
+          <div class="pricing-grid">
+            <div class="pricing-item">
+              <span class="pricing-label">Airport → Kendwa, Nungwi</span>
+              <span class="pricing-amount">$60</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label"
+                >Airport → Matemwe, Kiwengwa, Pwani Mchangani</span
+              >
+              <span class="pricing-amount">$60</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label">Airport → Pongwe, Uroa, Chwaka</span>
+              <span class="pricing-amount">$60</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label"
+                >Airport → Paje, Bwejuu, Jambiani</span
+              >
+              <span class="pricing-amount">$60</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label"
+                >Airport → Dongwe, Michamvi, Pingwe</span
+              >
+              <span class="pricing-amount">$60</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label">Airport → Kizimkazi, Makunduchi</span>
+              <span class="pricing-amount">$60</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label">Airport → Fumba</span>
+              <span class="pricing-amount">$50</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label">Airport → Stone Town</span>
+              <span class="pricing-amount">$20</span>
+              <span class="pricing-note">per trip</span>
+            </div>
+            <div class="pricing-item">
+              <span class="pricing-label">Full Day Transfer</span>
+              <span class="pricing-amount">$100</span>
+              <span class="pricing-note">per day</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section-spacing-lg bg-blue-deep" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="section-label">
+              <i class="fas fa-paper-plane"></i> Contact
+            </div>
+            <h2 class="section-title" style="color: #fff">
+              Talk to <span class="highlight">Kisiwa Quest</span>
+            </h2>
+            <p
+              class="section-subtitle"
+              style="color: rgba(255, 255, 255, 0.78)"
+            >
+              Reach out on WhatsApp, phone, SMS, Instagram, or email to book a
+              tour, safari, or transfer in Zanzibar.
+            </p>
+            <ul class="contact-details" style="color: rgba(255, 255, 255, 0.9)">
+              <li>
+                <i><i class="fas fa-phone"></i></i>
+                <a href="tel:+255617396820">Call +255 617 396 820</a>
+              </li>
+              <li>
+                <i><i class="fas fa-comment-sms"></i></i>
+                <a href="sms:+255617396820">SMS +255 617 396 820</a>
+              </li>
+              <li>
+                <i><i class="fas fa-envelope"></i></i>
+                <a href="mailto:kisiwaquest@gmail.com">kisiwaquest@gmail.com</a>
+              </li>
+              <li>
+                <i><i class="fas fa-map-marker-alt"></i></i>
+                <span>Zanzibar, Tanzania</span>
+              </li>
+            </ul>
+            <div class="contact-socials" style="margin-top: 12px">
+              <a
+                href="https://www.instagram.com/kisiwaquest"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram @kisiwaquest"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest!"
+                target="_blank"
+                rel="noopener"
+                aria-label="WhatsApp"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+              <a
+                href="mailto:kisiwaquest@gmail.com"
+                aria-label="Email Kisiwa Quest"
+                ><i class="fas fa-envelope"></i
+              ></a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone or WhatsApp</label>
+              <input
+                type="text"
+                id="phone"
+                name="phone"
+                placeholder="+255 ... or WhatsApp number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="tourSelect">Tour or Safari</label>
+              <select id="tourSelect" name="tour">
+                <option value="">Select a tour or safari (optional)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="travelDate">Travel Date</label>
+              <input type="date" id="travelDate" name="date" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="msg"
+                rows="4"
+                placeholder="Tell us about your dates, group size, or questions..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-orange"
+              style="width: 100%; justify-content: center"
+            >
+              Open in my email app <i class="fas fa-paper-plane"></i>
+            </button>
           </form>
         </div>
-      </section>
-    </main>
-    <footer>Kisiwa Quest Tours and Safari, Zanzibar</footer>
-    <a
-      class="fab"
-      data-wa="Hi Kisiwa Quest!"
-      href="https://wa.me/255617396820"
-      aria-label="Chat on WhatsApp"
-      ><svg viewBox="0 0 24 24">
-        <path
-          fill="#fff"
-          d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"
-        /></svg
-    ></a>
-    <script src="js/packages.js"></script>
-    <script type="module" src="js/main.js"></script>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="footer-logo">
+              <img
+                src="./images/logo.jpg"
+                alt="Kisiwa Quest Tours and Safari logo"
+                class="footer-logo-img"
+              />
+              <span>Kisiwa<span class="logo-accent">Quest</span></span>
+            </a>
+            <p>
+              Kisiwa Quest Tours and Safari, Zanzibar. Island tours and Tanzania
+              safaris led by local guides.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#zanzibar-tours">Zanzibar Tours</a></li>
+              <li><a href="#safaris">Safaris</a></li>
+              <li><a href="#transport">Airport Transfers</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Direct Contact</h4>
+            <ul>
+              <li><a href="https://wa.me/255617396820">WhatsApp</a></li>
+              <li><a href="tel:+255617396820">+255 617 396 820</a></li>
+              <li><a href="sms:+255617396820">Send an SMS</a></li>
+              <li>
+                <a href="mailto:kisiwaquest@gmail.com">kisiwaquest@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Follow Us</h4>
+            <div class="contact-socials">
+              <a
+                href="https://www.instagram.com/kisiwaquest"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram @kisiwaquest"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest!"
+                target="_blank"
+                rel="noopener"
+                aria-label="WhatsApp"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Kisiwa Quest Tours and Safari, Zanzibar. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== STICKY BUTTONS ===== -->
+    <div class="sticky-buttons">
+      <div style="position: relative">
+        <button
+          class="sticky-btn sticky-btn-translate"
+          id="translateBtn"
+          aria-label="Translate"
+        >
+          <i class="fas fa-language"></i>
+        </button>
+        <div class="translate-dropdown" id="translateDropdown">
+          <button data-lang="en" class="active-lang">
+            <i class="fas fa-check-circle"></i> English
+          </button>
+          <button data-lang="fr"><i class="fas fa-flag"></i> Français</button>
+          <button data-lang="de"><i class="fas fa-flag"></i> Deutsch</button>
+        </div>
+      </div>
+      <a
+        href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest%2C%20I%27d%20like%20to%20book%20a%20tour."
+        target="_blank"
+        rel="noopener"
+        class="sticky-btn sticky-btn-wa"
+        aria-label="Chat on WhatsApp"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+
+    <script>
+      // =============================================
+      // NAVBAR SCROLL & MOBILE MENU
+      // =============================================
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      const navToggle = document.getElementById("navToggle");
+      const navMenu = document.getElementById("navMenu");
+      navToggle.addEventListener("click", () =>
+        navMenu.classList.toggle("open"),
+      );
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => navMenu.classList.remove("open"));
+      });
+
+      // =============================================
+      // CONTACT FORM (opens mailto with details)
+      // =============================================
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const tour = document.getElementById("tourSelect").value.trim();
+        const date = document.getElementById("travelDate").value.trim();
+        const msg = document.getElementById("message").value.trim();
+
+        const subject = encodeURIComponent(
+          `Kisiwa Quest Inquiry${tour ? ` - ${tour}` : ""}`,
+        );
+        const body = encodeURIComponent(
+          `Name: ${name}\nPhone / WhatsApp: ${phone || "Not provided"}\nTour / Safari: ${tour || "Not selected"}\nTravel Date: ${date || "Flexible"}\n\nMessage:\n${msg}`,
+        );
+
+        window.location.href = `mailto:kisiwaquest@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      // =============================================
+      // GOOGLE TRANSLATE
+      // =============================================
+      const gtBarWrapper = document.getElementById("gtBarWrapper");
+      const gtLangLabel = document.getElementById("gtLangLabel");
+      const gtCloseBtn = document.getElementById("gtCloseBtn");
+      const translateBtn = document.getElementById("translateBtn");
+      const translateDropdown = document.getElementById("translateDropdown");
+      const langButtons = translateDropdown.querySelectorAll("button");
+
+      const langNames = { en: "English", fr: "Français", de: "Deutsch" };
+
+      function showTranslateBar(lang) {
+        gtLangLabel.textContent = langNames[lang] || "English";
+        gtBarWrapper.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function switchLanguage(lang) {
+        const cookieValue = lang === "en" ? "" : "/en/" + lang;
+        document.cookie = "googtrans=" + cookieValue + "; path=/";
+        if (window.location.hostname) {
+          document.cookie =
+            "googtrans=" +
+            cookieValue +
+            "; path=/; domain=" +
+            window.location.hostname;
+        }
+        window.location.reload();
+      }
+
+      function checkTranslationStatus() {
+        const cookies = document.cookie.split(";");
+        let foundLang = "en";
+        cookies.forEach((c) => {
+          if (c.trim().startsWith("googtrans=")) {
+            const val = c.split("=")[1];
+            if (val && val.startsWith("/en/")) {
+              const parts = val.split("/");
+              if (parts.length >= 3) foundLang = parts[2];
+            }
+          }
+        });
+
+        langButtons.forEach((b) => {
+          b.classList.toggle(
+            "active-lang",
+            b.getAttribute("data-lang") === foundLang,
+          );
+        });
+
+        if (foundLang !== "en") {
+          showTranslateBar(foundLang);
+        } else {
+          gtBarWrapper.classList.remove("active");
+        }
+      }
+
+      translateBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        translateDropdown.classList.toggle("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (
+          !e.target.closest("#translateBtn") &&
+          !e.target.closest(".translate-dropdown")
+        ) {
+          translateDropdown.classList.remove("open");
+        }
+      });
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.getAttribute("data-lang");
+          translateDropdown.classList.remove("open");
+          if (lang === "en") {
+            document.cookie =
+              "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+            if (window.location.hostname) {
+              document.cookie =
+                "googtrans=; path=/; domain=" +
+                window.location.hostname +
+                "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+            }
+            window.location.reload();
+            return;
+          }
+          switchLanguage(lang);
+        });
+      });
+
+      gtCloseBtn.addEventListener("click", () => {
+        document.cookie =
+          "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        if (window.location.hostname) {
+          document.cookie =
+            "googtrans=; path=/; domain=" +
+            window.location.hostname +
+            "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        }
+        window.location.reload();
+      });
+
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: "en,fr,de",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false,
+          },
+          "google_translate_element",
+        );
+        setTimeout(checkTranslationStatus, 500);
+      }
+
+      window.addEventListener("load", () => {
+        setTimeout(checkTranslationStatus, 1000);
+      });
+    </script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        getDocs,
+      } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+      // =============================================
+      // PACKAGES: loaded from Firestore only (added in admin.html)
+      // =============================================
+      const db = getFirestore(
+        initializeApp({
+          apiKey: "AIzaSyAaaYuP4WyadEdTnOg5LcicFERizacIp_Y",
+          authDomain: "kisiwa-quest.firebaseapp.com",
+          projectId: "kisiwa-quest",
+          appId: "1:662906275355:web:fc4bc46f7a504e4a3c9abe",
+        }),
+      );
+      const WA = "255617396820";
+      const SECTIONS = [
+        {
+          catalog: "zanzibarCatalog",
+          guide: "zanzibarPriceGuide",
+          guideTitle: "Zanzibar – Quick Price Guide",
+          groups: [
+            ["zanzibar-tours", "Zanzibar tours"],
+            ["zanzibar-packages", "Zanzibar packages"],
+          ],
+        },
+        {
+          catalog: "safarisCatalog",
+          guide: "safarisPriceGuide",
+          guideTitle: "Safaris – Quick Price Guide",
+          groups: [
+            ["safari-tours", "Safari tours"],
+            ["safari-packages", "Safari packages"],
+          ],
+        },
+      ];
+
+      const h = (tag, props = {}, ...kids) => {
+        const e = document.createElement(tag);
+        for (const [k, v] of Object.entries(props)) {
+          if (k === "class") e.className = v;
+          else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+          else if (v === true) e.setAttribute(k, "");
+          else if (v !== false && v != null) e.setAttribute(k, v);
+        }
+        e.append(...kids.flat().filter((x) => x != null && x !== false));
+        return e;
+      };
+      const money = (n) => "$" + Number(n).toLocaleString("en-US");
+      const basisText = (p) => (p.basis === 2 ? "for 2 people" : "per person");
+      const priceText = (p) =>
+        p && p.amount
+          ? `${p.from ? "from " : ""}${money(p.amount)} ${basisText(p)}`
+          : "";
+      const src = (f) => (/^https?:/.test(f) ? f : "./images/" + f);
+      const pic = (f, alt) =>
+        h("img", {
+          src: src(f),
+          alt,
+          loading: "lazy",
+          onerror: (e) => {
+            e.target.style.visibility = "hidden";
+          },
+        });
+      const waUrl = (msg) =>
+        `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+      const waBtn = (l) =>
+        h(
+          "a",
+          {
+            class: "btn btn-wa",
+            target: "_blank",
+            rel: "noopener",
+            href: waUrl(
+              `Hi Kisiwa Quest, I'd like to book or ask about: ${l.title} (${priceText(l.pricing)})`,
+            ),
+          },
+          h("i", { class: "fab fa-whatsapp" }),
+          " Book on WhatsApp",
+        );
+
+      function incExc(l) {
+        const block = (icon, title, items) =>
+          items && items.length
+            ? h(
+                "div",
+                { class: "inc-block" },
+                h("h4", {}, h("i", { class: icon }), " " + title),
+                h(
+                  "ul",
+                  {},
+                  items.map((x) => h("li", {}, x)),
+                ),
+              )
+            : null;
+        if (!(l.included?.length || l.notIncluded?.length)) return null;
+        return h(
+          "div",
+          { class: "inc-grid" },
+          block("fas fa-check-circle", "Included", l.included),
+          block("fas fa-times-circle", "Not included", l.notIncluded),
+        );
+      }
+
+      // One day card (package day) or one tour card (single day)
+      function card(l, d, i, isPkg) {
+        const id = `more-${l.id}-${i}`;
+        const extras = (d.extraImages || []).filter(Boolean);
+        const hasMore = d.longDesc || extras.length || (!isPkg && incExc(l));
+        const safari = (l.group || "").startsWith("safari");
+        let btn = null,
+          panel = null;
+        if (hasMore) {
+          panel = h(
+            "div",
+            { class: "more-panel", id, hidden: true },
+            d.longDesc ? h("p", { class: "more-text" }, d.longDesc) : null,
+            isPkg ? null : incExc(l),
+            extras.length
+              ? h(
+                  "div",
+                  { class: "more-extra" },
+                  extras.map((f) => pic(f, d.title)),
+                )
+              : null,
+          );
+          const label = h("span", {}, "More details");
+          const icon = h("i", { class: "fas fa-chevron-down" });
+          btn = h(
+            "button",
+            {
+              class: "btn btn-outline package-more",
+              "aria-expanded": "false",
+              "aria-controls": id,
+              onclick: () => {
+                const open = panel.hidden;
+                panel.hidden = !open;
+                btn.setAttribute("aria-expanded", String(open));
+                label.textContent = open ? "Hide details" : "More details";
+                icon.className = open
+                  ? "fas fa-chevron-up"
+                  : "fas fa-chevron-down";
+              },
+            },
+            label,
+            " ",
+            icon,
+          );
+        }
+        return h(
+          "article",
+          { class: "package-card" },
+          h(
+            "div",
+            { class: "package-image" },
+            pic(d.mainImage, d.title),
+            h(
+              "span",
+              { class: "package-day" },
+              isPkg ? `Day ${i + 1}` : safari ? "Safari tour" : "Zanzibar tour",
+            ),
+            isPkg
+              ? null
+              : h(
+                  "span",
+                  { class: "package-tag " + (safari ? "safari" : "popular") },
+                  priceText(l.pricing),
+                ),
+          ),
+          h(
+            "div",
+            { class: "package-body" },
+            h("h5", { class: "package-title" }, isPkg ? d.title : l.title),
+            h("p", { class: "package-desc" }, d.shortDesc || ""),
+            h(
+              "div",
+              { class: "package-actions" },
+              btn,
+              isPkg ? null : waBtn(l),
+            ),
+            panel,
+          ),
+        );
+      }
+
+      function pkgBlock(l) {
+        return h(
+          "div",
+          { class: "pkg-block" },
+          h(
+            "div",
+            { class: "pkg-head" },
+            h("h4", { class: "pkg-title" }, l.title),
+            h(
+              "div",
+              { class: "pkg-meta" },
+              h("span", { class: "pkg-price" }, priceText(l.pricing)),
+              waBtn(l),
+            ),
+          ),
+          h(
+            "div",
+            { class: "packages-grid day-grid" },
+            l.days.map((d, i) => card(l, d, i, true)),
+          ),
+          incExc(l),
+        );
+      }
+
+      function guide(title, items) {
+        items = items.filter((l) => l.pricing && l.pricing.amount);
+        if (!items.length) return null;
+        return h(
+          "div",
+          { class: "pricing-table" },
+          h("h4", {}, h("i", { class: "fas fa-tag" }), " " + title),
+          h(
+            "div",
+            { class: "pricing-grid" },
+            items.map((l) =>
+              h(
+                "div",
+                { class: "pricing-item" },
+                h("span", { class: "pricing-label" }, l.title),
+                h(
+                  "span",
+                  { class: "pricing-amount" },
+                  (l.pricing.from ? "from " : "") + money(l.pricing.amount),
+                ),
+                h("span", { class: "pricing-note" }, basisText(l.pricing)),
+              ),
+            ),
+          ),
+        );
+      }
+
+      const message = (text) =>
+        h(
+          "p",
+          { class: "catalog-msg" },
+          text + " ",
+          h(
+            "a",
+            {
+              href: waUrl("Hi Kisiwa Quest!"),
+              target: "_blank",
+              rel: "noopener",
+            },
+            "Message us on WhatsApp",
+          ),
+        );
+
+      function render(all) {
+        const listings = all
+          .filter((l) => l.days && l.days.length)
+          .sort(
+            (a, b) =>
+              (a.order || 0) - (b.order || 0) ||
+              String(a.title).localeCompare(String(b.title)),
+          );
+
+        for (const s of SECTIONS) {
+          const inSection = listings.filter((l) =>
+            s.groups.some(([g]) => g === l.group),
+          );
+          const blocks = s.groups
+            .map(([g, name]) => {
+              const items = inSection.filter((l) => l.group === g);
+              if (!items.length) return null;
+              const tours = items.filter((l) => l.type !== "package");
+              return h(
+                "div",
+                { class: "group-block" },
+                h("h3", { class: "group-heading" }, name),
+                items.filter((l) => l.type === "package").map(pkgBlock),
+                tours.length
+                  ? h(
+                      "div",
+                      { class: "packages-grid day-grid" },
+                      tours.map((l) => card(l, l.days[0], 0, false)),
+                    )
+                  : null,
+              );
+            })
+            .filter(Boolean);
+          const box = document.getElementById(s.catalog);
+          box.replaceChildren(
+            ...(blocks.length
+              ? blocks
+              : [message("New tours are being added here soon.")]),
+          );
+          document
+            .getElementById(s.guide)
+            .replaceChildren(
+              ...[guide(s.guideTitle, inSection)].filter(Boolean),
+            );
+        }
+
+        const sel = document.getElementById("tourSelect");
+        sel.replaceChildren(
+          h("option", { value: "" }, "Select a tour or safari (optional)"),
+          ...listings.map((l) =>
+            h(
+              "option",
+              { value: l.title },
+              `${l.title} (${priceText(l.pricing)})`,
+            ),
+          ),
+        );
+      }
+
+      getDocs(collection(db, "listings"))
+        .then((snap) =>
+          render(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+        )
+        .catch((err) => {
+          console.error("Could not load listings", err);
+          for (const s of SECTIONS)
+            document
+              .getElementById(s.catalog)
+              .replaceChildren(
+                message("We couldn’t load our tours right now."),
+              );
+        });
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   </body>
 </html>
