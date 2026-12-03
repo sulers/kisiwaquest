@@ -28,9 +28,7 @@
     <meta property="og:image" content="./images/1.jpg" />
   </head>
   <body>
-    <!-- =============================================
-    GOOGLE TRANSLATE BAR (hidden initially)
-    ============================================= -->
+    <!-- GOOGLE TRANSLATE BAR -->
     <div class="gt-bar-wrapper" id="gtBarWrapper">
       <span class="gt-label"
         ><i class="fas fa-globe"></i>
@@ -100,20 +98,47 @@
     <section class="section-spacing bg-light">
       <div class="container">
         <div class="gallery-toolbar">
-          <p class="gallery-count" id="galleryCount">
-            Loading 100 island &amp; safari moments…
-          </p>
-          <a
-            href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest%2C%20I%20loved%20your%20gallery%20and%20would%20like%20to%20plan%20a%20trip!"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-wa"
-          >
-            <i class="fab fa-whatsapp"></i> Plan Your Trip
-          </a>
+          <div class="gallery-meta">
+            <span class="gallery-count" id="galleryCount"
+              >Loading island &amp; safari moments…</span
+            >
+            <span class="gallery-hint"
+              >Click any photo to view full screen</span
+            >
+          </div>
+
+          <div class="gallery-controls">
+            <div class="view-switcher" role="group" aria-label="Gallery layout">
+              <button
+                type="button"
+                class="view-btn active"
+                data-layout="mosaic"
+                title="Editorial Mosaic"
+              >
+                <i class="fas fa-th-large"></i> Mosaic
+              </button>
+              <button
+                type="button"
+                class="view-btn"
+                data-layout="uniform"
+                title="Uniform Grid"
+              >
+                <i class="fas fa-border-all"></i> Grid
+              </button>
+            </div>
+
+            <a
+              href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest%2C%20I%20loved%20your%20gallery%20and%20would%20like%20to%20plan%20a%20trip!"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-wa"
+            >
+              <i class="fab fa-whatsapp"></i> Plan Your Trip
+            </a>
+          </div>
         </div>
 
-        <div class="masonry-gallery" id="galleryGrid"></div>
+        <div class="editorial-gallery is-mosaic" id="galleryGrid"></div>
       </div>
     </section>
 
@@ -126,13 +151,17 @@
       aria-label="Photo viewer"
       hidden
     >
-      <button
-        class="lightbox-close"
-        id="lbClose"
-        aria-label="Close photo viewer"
-      >
-        <i class="fas fa-times"></i>
-      </button>
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lbCaption"></span>
+        <button
+          class="lightbox-close"
+          id="lbClose"
+          aria-label="Close photo viewer"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
       <button
         class="lightbox-nav lightbox-prev"
         id="lbPrev"
@@ -140,10 +169,11 @@
       >
         <i class="fas fa-chevron-left"></i>
       </button>
+
       <figure class="lightbox-figure">
         <img id="lbImg" src="" alt="" />
-        <figcaption class="lightbox-caption" id="lbCaption"></figcaption>
       </figure>
+
       <button
         class="lightbox-nav lightbox-next"
         id="lbNext"
@@ -151,6 +181,8 @@
       >
         <i class="fas fa-chevron-right"></i>
       </button>
+
+      <div class="lightbox-strip" id="lbStrip"></div>
     </div>
 
     <!-- ===== FOOTER ===== -->
@@ -250,250 +282,7 @@
       </a>
     </div>
 
-    <script>
-      // =============================================
-      // MOBILE MENU
-      // =============================================
-      const navToggle = document.getElementById("navToggle");
-      const navMenu = document.getElementById("navMenu");
-      navToggle.addEventListener("click", () =>
-        navMenu.classList.toggle("open"),
-      );
-      document.querySelectorAll(".nav-link").forEach((link) => {
-        link.addEventListener("click", () => navMenu.classList.remove("open"));
-      });
-
-      // =============================================
-      // DYNAMIC GALLERY GENERATOR (1.jpg -> 100.jpg)
-      // =============================================
-      const TOTAL_IMAGES = 100;
-      const IMAGE_FOLDER = "./images/";
-      const IMAGE_EXT = ".jpg";
-
-      const galleryGrid = document.getElementById("galleryGrid");
-      const galleryCount = document.getElementById("galleryCount");
-      const loadedItems = [];
-
-      function updateCounter() {
-        galleryCount.textContent = `Showing ${loadedItems.length} moments from Zanzibar & Tanzania`;
-      }
-
-      const fragment = document.createDocumentFragment();
-
-      for (let i = 1; i <= TOTAL_IMAGES; i++) {
-        const src = `${IMAGE_FOLDER}${i}${IMAGE_EXT}`;
-
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "gallery-item";
-        item.setAttribute("aria-label", `Open Zanzibar moment ${i}`);
-
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = `Kisiwa Quest Zanzibar and Safari moment ${i}`;
-        img.loading = "lazy";
-        img.decoding = "async";
-
-        const badge = document.createElement("span");
-        badge.className = "gallery-zoom-badge";
-        badge.innerHTML = `<i class="fas fa-expand-alt"></i>`;
-
-        img.addEventListener("load", () => {
-          loadedItems.push({ num: i, src, el: item });
-          loadedItems.sort((a, b) => a.num - b.num);
-          updateCounter();
-        });
-
-        // Automatically remove card if a numbered file doesn't exist
-        img.addEventListener("error", () => {
-          item.remove();
-          updateCounter();
-        });
-
-        item.addEventListener("click", () => openLightbox(i));
-
-        item.append(img, badge);
-        fragment.appendChild(item);
-      }
-
-      galleryGrid.appendChild(fragment);
-
-      // =============================================
-      // LIGHTBOX VIEWER
-      // =============================================
-      const lightbox = document.getElementById("lightbox");
-      const lbImg = document.getElementById("lbImg");
-      const lbCaption = document.getElementById("lbCaption");
-      const lbClose = document.getElementById("lbClose");
-      const lbPrev = document.getElementById("lbPrev");
-      const lbNext = document.getElementById("lbNext");
-      let currentIndex = 0;
-
-      function renderLightbox() {
-        if (!loadedItems.length) return;
-        const current = loadedItems[currentIndex];
-        lbImg.src = current.src;
-        lbImg.alt = `Moment ${current.num} in Zanzibar`;
-        lbCaption.textContent = `Moment ${currentIndex + 1} of ${loadedItems.length}`;
-      }
-
-      function openLightbox(imageNumber) {
-        const idx = loadedItems.findIndex((x) => x.num === imageNumber);
-        if (idx === -1) return;
-        currentIndex = idx;
-        renderLightbox();
-        lightbox.hidden = false;
-        document.body.style.overflow = "hidden";
-      }
-
-      function closeLightbox() {
-        lightbox.hidden = true;
-        lbImg.src = "";
-        document.body.style.overflow = "";
-      }
-
-      function stepLightbox(dir) {
-        if (!loadedItems.length) return;
-        currentIndex =
-          (currentIndex + dir + loadedItems.length) % loadedItems.length;
-        renderLightbox();
-      }
-
-      lbClose.addEventListener("click", closeLightbox);
-      lbPrev.addEventListener("click", () => stepLightbox(-1));
-      lbNext.addEventListener("click", () => stepLightbox(1));
-
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (lightbox.hidden) return;
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") stepLightbox(-1);
-        if (e.key === "ArrowRight") stepLightbox(1);
-      });
-
-      // =============================================
-      // GOOGLE TRANSLATE (matches index.html)
-      // =============================================
-      const gtBarWrapper = document.getElementById("gtBarWrapper");
-      const gtLangLabel = document.getElementById("gtLangLabel");
-      const gtCloseBtn = document.getElementById("gtCloseBtn");
-      const translateBtn = document.getElementById("translateBtn");
-      const translateDropdown = document.getElementById("translateDropdown");
-      const langButtons = translateDropdown.querySelectorAll("button");
-
-      const langNames = { en: "English", fr: "Français", de: "Deutsch" };
-
-      function showTranslateBar(lang) {
-        gtLangLabel.textContent = langNames[lang] || "English";
-        gtBarWrapper.classList.add("active");
-      }
-
-      function switchLanguage(lang) {
-        const cookieValue = lang === "en" ? "" : "/en/" + lang;
-        document.cookie = "googtrans=" + cookieValue + "; path=/";
-        if (window.location.hostname) {
-          document.cookie =
-            "googtrans=" +
-            cookieValue +
-            "; path=/; domain=" +
-            window.location.hostname;
-        }
-        window.location.reload();
-      }
-
-      function checkTranslationStatus() {
-        const cookies = document.cookie.split(";");
-        let foundLang = "en";
-        cookies.forEach((c) => {
-          if (c.trim().startsWith("googtrans=")) {
-            const val = c.split("=")[1];
-            if (val && val.startsWith("/en/")) {
-              const parts = val.split("/");
-              if (parts.length >= 3) foundLang = parts[2];
-            }
-          }
-        });
-
-        langButtons.forEach((b) => {
-          b.classList.toggle(
-            "active-lang",
-            b.getAttribute("data-lang") === foundLang,
-          );
-        });
-
-        if (foundLang !== "en") {
-          showTranslateBar(foundLang);
-        } else {
-          gtBarWrapper.classList.remove("active");
-        }
-      }
-
-      translateBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        translateDropdown.classList.toggle("open");
-      });
-
-      document.addEventListener("click", (e) => {
-        if (
-          !e.target.closest("#translateBtn") &&
-          !e.target.closest(".translate-dropdown")
-        ) {
-          translateDropdown.classList.remove("open");
-        }
-      });
-
-      langButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const lang = btn.getAttribute("data-lang");
-          translateDropdown.classList.remove("open");
-          if (lang === "en") {
-            document.cookie =
-              "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-            if (window.location.hostname) {
-              document.cookie =
-                "googtrans=; path=/; domain=" +
-                window.location.hostname +
-                "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-            }
-            window.location.reload();
-            return;
-          }
-          switchLanguage(lang);
-        });
-      });
-
-      gtCloseBtn.addEventListener("click", () => {
-        document.cookie =
-          "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-        if (window.location.hostname) {
-          document.cookie =
-            "googtrans=; path=/; domain=" +
-            window.location.hostname +
-            "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-        }
-        window.location.reload();
-      });
-
-      function googleTranslateElementInit() {
-        new google.translate.TranslateElement(
-          {
-            pageLanguage: "en",
-            includedLanguages: "en,fr,de",
-            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-            autoDisplay: false,
-          },
-          "google_translate_element",
-        );
-        setTimeout(checkTranslationStatus, 500);
-      }
-
-      window.addEventListener("load", () => {
-        setTimeout(checkTranslationStatus, 1000);
-      });
-    </script>
+    <script src="js/gallery.js"></script>
     <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   </body>
 </html>
