@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Moments in Zanzibar | Kisiwa Quest Tours and Safari</title>
+    <meta
+      name="description"
+      content="Photo gallery from Kisiwa Quest Tours and Safari. Moments from our Zanzibar tours and Tanzania safaris."
+    />
     <link rel="icon" type="image/jpeg" href="./images/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,29 +21,223 @@
     />
     <link rel="stylesheet" href="./css/style.css" />
 
-    <meta
-      property="og:title"
-      content="Moments in Zanzibar | Kisiwa Quest Tours and Safari"
-    />
-    <meta
-      property="og:description"
-      content="Real photos from our Zanzibar island tours and Tanzania safaris."
-    />
-    <meta property="og:image" content="./images/1.jpg" />
+    <style>
+      /* =============================================
+         GALLERY PAGE
+         ============================================= */
+      .navbar {
+        background: rgba(19, 96, 47, 0.96);
+        box-shadow: 0 4px 40px rgba(0, 0, 0, 0.15);
+        padding: 10px 0;
+      }
+      .nav-link.active {
+        color: var(--sun-gold);
+      }
+
+      .gallery-hero {
+        padding: 130px 0 10px;
+        text-align: center;
+      }
+      .gallery-hero .section-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 22px;
+      }
+      .gallery-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .gallery-section {
+        padding: 34px 0 80px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .gallery-item {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        cursor: pointer;
+        background: var(--gray-200);
+        border: none;
+        padding: 0;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      .gallery-item::after {
+        content: "\f424";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        color: #fff;
+        background: rgba(19, 96, 47, 0.45);
+        opacity: 0;
+        transition: var(--transition);
+      }
+      .gallery-item:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-3px);
+      }
+      .gallery-item:hover img {
+        transform: scale(1.07);
+      }
+      .gallery-item:hover::after,
+      .gallery-item:focus-visible::after {
+        opacity: 1;
+      }
+
+      /* ---------- Lightbox ---------- */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: rgba(6, 22, 12, 0.96);
+        display: none;
+        flex-direction: column;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lb-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        color: #fff;
+        position: relative;
+        z-index: 2;
+      }
+      .lb-counter {
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .lb-tools {
+        display: flex;
+        gap: 8px;
+      }
+      .lb-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+      .lb-btn:hover {
+        background: var(--amber-gold);
+      }
+      .lb-btn.active {
+        background: var(--island-green);
+      }
+      .lb-stage {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 70px 20px;
+      }
+      .lb-img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 6px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        transition: opacity 0.35s ease;
+      }
+      .lb-img.fade {
+        opacity: 0;
+      }
+      .lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        font-size: 1.2rem;
+      }
+      .lb-prev {
+        left: 12px;
+      }
+      .lb-next {
+        right: 12px;
+      }
+      .lb-progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 0;
+        background: var(--sun-gold);
+      }
+      .lb-progress.run {
+        width: 100%;
+        transition: width var(--lb-time, 3.5s) linear;
+      }
+
+      body.lb-lock {
+        overflow: hidden;
+      }
+
+      @media (max-width: 1024px) {
+        .gallery-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .gallery-hero {
+          padding-top: 110px;
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .lb-stage {
+          padding: 0 10px 14px;
+        }
+        .lb-nav {
+          width: 42px;
+          height: 42px;
+          background: rgba(0, 0, 0, 0.45);
+        }
+        .lb-prev {
+          left: 8px;
+        }
+        .lb-next {
+          right: 8px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <!-- GOOGLE TRANSLATE BAR -->
-    <div class="gt-bar-wrapper" id="gtBarWrapper">
-      <span class="gt-label"
-        ><i class="fas fa-globe"></i>
-        <span id="gtLangLabel">English</span></span
-      >
-      <div id="google_translate_element"></div>
-      <button class="gt-close" id="gtCloseBtn" aria-label="Close translate bar">
-        <i class="fas fa-times"></i>
-      </button>
-    </div>
-
     <!-- ===== NAVIGATION ===== -->
     <nav class="navbar scrolled" id="navbar">
       <div class="nav-container">
@@ -59,6 +257,15 @@
           <i class="fas fa-bars"></i>
         </button>
         <ul class="nav-menu" id="navMenu">
+          <li class="nav-close-item">
+            <button
+              class="nav-close"
+              id="navClose"
+              aria-label="Close navigation"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </li>
           <li><a href="index.html#about" class="nav-link">About</a></li>
           <li>
             <a href="index.html#zanzibar-tours" class="nav-link"
@@ -77,112 +284,69 @@
       </div>
     </nav>
 
-    <!-- ===== GALLERY HEADER ===== -->
+    <!-- ===== HEADER ===== -->
     <header class="gallery-hero">
-      <div class="gallery-hero-overlay"></div>
-      <div class="container gallery-hero-content">
-        <span class="hero-badge"
-          ><i class="fas fa-camera-retro"></i> Photo Journal</span
-        >
-        <h1 class="gallery-hero-title">
+      <div class="container">
+        <div class="section-label">
+          <i class="fas fa-camera"></i> Gallery
+        </div>
+        <h1 class="section-title">
           Moments in <span class="highlight">Zanzibar</span>
         </h1>
-        <p class="gallery-hero-subtitle">
-          Snapshots from turquoise sandbanks, spice farms, Stone Town alleys,
-          and wild Tanzania safaris with our guests.
+        <p class="section-subtitle">
+          A look at the island through our guests' eyes. Tap any photo to view
+          it full screen, or sit back and watch the slideshow.
         </p>
+        <div class="gallery-actions">
+          <button class="btn btn-primary" id="playAll">
+            <i class="fas fa-play"></i> Play Slideshow
+          </button>
+          <a href="index.html" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Home
+          </a>
+        </div>
       </div>
     </header>
 
-    <!-- ===== GALLERY GRID ===== -->
-    <section class="section-spacing bg-light">
+    <!-- ===== GALLERY ===== -->
+    <section class="gallery-section">
       <div class="container">
-        <div class="gallery-toolbar">
-          <div class="gallery-meta">
-            <span class="gallery-count" id="galleryCount"
-              >Loading island &amp; safari moments…</span
-            >
-            <span class="gallery-hint"
-              >Click any photo to view full screen</span
-            >
-          </div>
-
-          <div class="gallery-controls">
-            <div class="view-switcher" role="group" aria-label="Gallery layout">
-              <button
-                type="button"
-                class="view-btn active"
-                data-layout="mosaic"
-                title="Editorial Mosaic"
-              >
-                <i class="fas fa-th-large"></i> Mosaic
-              </button>
-              <button
-                type="button"
-                class="view-btn"
-                data-layout="uniform"
-                title="Uniform Grid"
-              >
-                <i class="fas fa-border-all"></i> Grid
-              </button>
-            </div>
-
-            <a
-              href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest%2C%20I%20loved%20your%20gallery%20and%20would%20like%20to%20plan%20a%20trip!"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-wa"
-            >
-              <i class="fab fa-whatsapp"></i> Plan Your Trip
-            </a>
-          </div>
-        </div>
-
-        <div class="editorial-gallery is-mosaic" id="galleryGrid"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
       </div>
     </section>
 
-    <!-- ===== LIGHTBOX MODAL ===== -->
+    <!-- ===== LIGHTBOX ===== -->
     <div
       class="lightbox"
       id="lightbox"
       role="dialog"
       aria-modal="true"
       aria-label="Photo viewer"
-      hidden
     >
-      <div class="lightbox-topbar">
-        <span class="lightbox-counter" id="lbCaption"></span>
-        <button
-          class="lightbox-close"
-          id="lbClose"
-          aria-label="Close photo viewer"
-        >
-          <i class="fas fa-times"></i>
+      <div class="lb-top">
+        <span class="lb-counter" id="lbCounter"></span>
+        <div class="lb-tools">
+          <button class="lb-btn" id="lbPlay" aria-label="Play slideshow">
+            <i class="fas fa-play"></i>
+          </button>
+          <button class="lb-btn" id="lbFull" aria-label="Toggle full screen">
+            <i class="fas fa-expand"></i>
+          </button>
+          <button class="lb-btn" id="lbClose" aria-label="Close viewer">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="lb-stage" id="lbStage">
+        <button class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Previous">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <img class="lb-img" id="lbImg" src="" alt="" />
+        <button class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
         </button>
       </div>
-
-      <button
-        class="lightbox-nav lightbox-prev"
-        id="lbPrev"
-        aria-label="Previous photo"
-      >
-        <i class="fas fa-chevron-left"></i>
-      </button>
-
-      <figure class="lightbox-figure">
-        <img id="lbImg" src="" alt="" />
-      </figure>
-
-      <button
-        class="lightbox-nav lightbox-next"
-        id="lbNext"
-        aria-label="Next photo"
-      >
-        <i class="fas fa-chevron-right"></i>
-      </button>
-
-      <div class="lightbox-strip" id="lbStrip"></div>
+      <div class="lb-progress" id="lbProgress"></div>
     </div>
 
     <!-- ===== FOOTER ===== -->
@@ -253,36 +417,210 @@
       </div>
     </footer>
 
-    <!-- ===== STICKY BUTTONS ===== -->
-    <div class="sticky-buttons">
-      <div style="position: relative">
-        <button
-          class="sticky-btn sticky-btn-translate"
-          id="translateBtn"
-          aria-label="Translate"
-        >
-          <i class="fas fa-language"></i>
-        </button>
-        <div class="translate-dropdown" id="translateDropdown">
-          <button data-lang="en" class="active-lang">
-            <i class="fas fa-check-circle"></i> English
-          </button>
-          <button data-lang="fr"><i class="fas fa-flag"></i> Français</button>
-          <button data-lang="de"><i class="fas fa-flag"></i> Deutsch</button>
-        </div>
-      </div>
-      <a
-        href="https://wa.me/255617396820?text=Hi%20Kisiwa%20Quest%2C%20I%27d%20like%20to%20book%20a%20tour."
-        target="_blank"
-        rel="noopener"
-        class="sticky-btn sticky-btn-wa"
-        aria-label="Chat on WhatsApp"
-      >
-        <i class="fab fa-whatsapp"></i>
-      </a>
-    </div>
+    <script>
+      // =============================================
+      // MOBILE MENU
+      // =============================================
+      const navToggle = document.getElementById("navToggle");
+      const navMenu = document.getElementById("navMenu");
+      navToggle.addEventListener("click", () =>
+        navMenu.classList.toggle("open"),
+      );
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => navMenu.classList.remove("open"));
+      });
+      document
+        .getElementById("navClose")
+        .addEventListener("click", () => navMenu.classList.remove("open"));
+      document.addEventListener("click", (e) => {
+        if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+          navMenu.classList.remove("open");
+        }
+      });
 
-    <script src="js/gallery.js"></script>
-    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+      // =============================================
+      // GALLERY (images/1.jpg ... images/100.jpg)
+      // =============================================
+      const TOTAL = 100;
+      const SLIDE_MS = 3500;
+      const grid = document.getElementById("galleryGrid");
+      const src = (n) => "./images/" + n + ".jpg";
+
+      // Build thumbnails
+      const tiles = [];
+      for (let n = 1; n <= TOTAL; n++) {
+        const btn = document.createElement("button");
+        btn.className = "gallery-item";
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Open photo " + n);
+        const img = document.createElement("img");
+        img.src = src(n);
+        img.alt = "Zanzibar moment " + n;
+        img.loading = "lazy";
+        img.decoding = "async";
+        // Hide a tile if its image file is missing
+        img.addEventListener("error", () => {
+          btn.hidden = true;
+        });
+        btn.appendChild(img);
+        btn.addEventListener("click", () => openLightbox(n));
+        grid.appendChild(btn);
+        tiles[n] = btn;
+      }
+
+      // Lightbox
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbPlay = document.getElementById("lbPlay");
+      const lbFull = document.getElementById("lbFull");
+      const lbProgress = document.getElementById("lbProgress");
+      const lbStage = document.getElementById("lbStage");
+      let current = 1;
+      let timer = null;
+      let playing = false;
+
+      // Next available image number in a direction (skips missing files)
+      function step(from, dir) {
+        let n = from;
+        for (let i = 0; i < TOTAL; i++) {
+          n = ((n - 1 + dir + TOTAL) % TOTAL) + 1;
+          if (!tiles[n].hidden) return n;
+        }
+        return from;
+      }
+
+      function show(n) {
+        current = n;
+        lbImg.classList.add("fade");
+        const loader = new Image();
+        loader.onload = () => {
+          if (current !== n) return;
+          lbImg.src = loader.src;
+          lbImg.alt = "Zanzibar moment " + n;
+          lbImg.classList.remove("fade");
+        };
+        loader.onerror = () => {
+          tiles[n].hidden = true;
+          if (current === n) show(step(n, 1));
+        };
+        loader.src = src(n);
+        const visible = tiles.filter((t, i) => i > 0 && !t.hidden);
+        const pos = visible.indexOf(tiles[n]) + 1;
+        lbCounter.textContent = pos + " / " + visible.length;
+        // Warm the cache for the next image
+        new Image().src = src(step(n, 1));
+        if (playing) restartTimer();
+      }
+
+      function next() {
+        show(step(current, 1));
+      }
+      function prev() {
+        show(step(current, -1));
+      }
+
+      function restartTimer() {
+        clearTimeout(timer);
+        lbProgress.classList.remove("run");
+        lbProgress.style.setProperty("--lb-time", SLIDE_MS / 1000 + "s");
+        void lbProgress.offsetWidth; // restart the CSS transition
+        lbProgress.classList.add("run");
+        timer = setTimeout(next, SLIDE_MS);
+      }
+
+      function startSlideshow() {
+        playing = true;
+        lbPlay.classList.add("active");
+        lbPlay.innerHTML = '<i class="fas fa-pause"></i>';
+        lbPlay.setAttribute("aria-label", "Pause slideshow");
+        restartTimer();
+      }
+      function stopSlideshow() {
+        playing = false;
+        clearTimeout(timer);
+        lbProgress.classList.remove("run");
+        lbPlay.classList.remove("active");
+        lbPlay.innerHTML = '<i class="fas fa-play"></i>';
+        lbPlay.setAttribute("aria-label", "Play slideshow");
+      }
+
+      function openLightbox(n, autoplay) {
+        lb.classList.add("open");
+        document.body.classList.add("lb-lock");
+        show(n);
+        if (autoplay) startSlideshow();
+      }
+      function closeLightbox() {
+        stopSlideshow();
+        lb.classList.remove("open");
+        document.body.classList.remove("lb-lock");
+        if (document.fullscreenElement) document.exitFullscreen();
+      }
+
+      function toggleFullscreen() {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else if (lb.requestFullscreen) {
+          lb.requestFullscreen().catch(() => {});
+        }
+      }
+      document.addEventListener("fullscreenchange", () => {
+        lbFull.innerHTML = document.fullscreenElement
+          ? '<i class="fas fa-compress"></i>'
+          : '<i class="fas fa-expand"></i>';
+      });
+      // Hide the full screen button where the browser can't do it (e.g. iPhone)
+      if (!lb.requestFullscreen) lbFull.style.display = "none";
+
+      document.getElementById("playAll").addEventListener("click", () => {
+        const first = tiles.findIndex((t, i) => i > 0 && !t.hidden);
+        openLightbox(first > 0 ? first : 1, true);
+      });
+      document.getElementById("lbNext").addEventListener("click", next);
+      document.getElementById("lbPrev").addEventListener("click", prev);
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      lbFull.addEventListener("click", toggleFullscreen);
+      lbPlay.addEventListener("click", () =>
+        playing ? stopSlideshow() : startSlideshow(),
+      );
+
+      // Tap the dark area around the photo to close
+      lbStage.addEventListener("click", (e) => {
+        if (e.target === lbStage) closeLightbox();
+      });
+
+      // Keyboard
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowRight") next();
+        else if (e.key === "ArrowLeft") prev();
+        else if (e.key === " ") {
+          e.preventDefault();
+          playing ? stopSlideshow() : startSlideshow();
+        } else if (e.key === "f" || e.key === "F") toggleFullscreen();
+      });
+
+      // Swipe on touch screens
+      let touchX = null;
+      lbStage.addEventListener(
+        "touchstart",
+        (e) => {
+          touchX = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      lbStage.addEventListener(
+        "touchend",
+        (e) => {
+          if (touchX === null) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+        },
+        { passive: true },
+      );
+    </script>
   </body>
 </html>
