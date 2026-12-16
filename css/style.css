@@ -228,6 +228,9 @@ ul {
   padding: 4px 8px;
 }
 
+.nav-close-item {
+  display: none;
+}
 .nav-menu {
   display: flex;
   gap: 30px;
@@ -1171,6 +1174,20 @@ body {
   }
   .nav-menu.open {
     right: 0;
+  }
+  .nav-close-item {
+    display: block;
+    position: absolute;
+    top: 18px;
+    right: 20px;
+  }
+  .nav-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 4px 8px;
   }
   .packages-grid {
     grid-template-columns: 1fr 1fr;
